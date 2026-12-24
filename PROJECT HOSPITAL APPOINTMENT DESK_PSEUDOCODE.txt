@@ -1,0 +1,186 @@
+CLASS HospitalAppointmentDesk
+
+    // TASK 1: SEARCHING ALGORITHMS
+
+    FUNCTION linearSearch(patientIDs, searchID)
+
+        FOR each patientID in patientIDs
+            IF patientID matches searchID
+                RETURN its position
+            END IF
+        END FOR
+
+        RETURN -1
+
+    END FUNCTION
+
+
+    FUNCTION binarySearch(sortedPatientIDs, searchID)
+
+        SET LOW = 0
+        SET HIGH = last position
+
+        WHILE LOW <= HIGH
+
+            FIND MIDDLE position
+
+            IF middle element matches searchID
+                RETURN middle position
+
+            ELSE IF middle element is smaller than searchID
+                SEARCH right half
+
+            ELSE
+                SEARCH left half
+            END IF
+
+        END WHILE
+
+        RETURN -1
+
+    END FUNCTION
+
+
+    // TASK 2: SORTING ALGORITHMS
+
+    FUNCTION selectionSort(patientIDs)
+
+        FOR each position in the array
+
+            ASSUME current position has smallest value
+
+            CHECK remaining elements
+
+            IF smaller value is found
+                UPDATE smallest position
+            END IF
+
+            SWAP current element with smallest element
+
+        END FOR
+
+    END FUNCTION
+
+
+    FUNCTION quickSort(patientIDs, LOW, HIGH)
+
+        IF LOW < HIGH
+
+            SELECT last element as PIVOT
+
+            ARRANGE smaller elements before PIVOT
+            ARRANGE larger elements after PIVOT
+
+            PLACE PIVOT in correct position
+
+            CALL quickSort for left side
+            CALL quickSort for right side
+
+        END IF
+
+    END FUNCTION
+
+
+    // TASK 3: DUPLICATE BOOKING
+
+    FUNCTION checkDuplicate(patientID, slot)
+
+        CREATE HashSet
+
+        COMBINE patientID and slot into one key
+
+        IF key is not present in HashSet
+
+            ADD key to HashSet
+            PRINT "Booking Successful"
+
+        ELSE
+
+            PRINT "Duplicate Booking"
+
+        END IF
+
+    END FUNCTION
+
+
+    // TASK 4: PATIENT MANAGEMENT
+
+    FUNCTION manageQueue()
+
+        CREATE empty Queue
+
+        ADD Arun
+        ADD Priya
+        ADD Rahul
+
+        REMOVE first patient
+
+        DISPLAY removed patient
+
+    END FUNCTION
+
+
+    FUNCTION manageStack()
+
+        CREATE empty Stack
+
+        PUSH Arun
+        PUSH Priya
+        PUSH Rahul
+
+        POP top patient
+
+        DISPLAY removed patient
+
+    END FUNCTION
+
+
+    // TASK 5: DYNAMIC PROGRAMMING
+
+    FUNCTION maximumAppointments(start[], end[])
+
+        CREATE DP array
+
+        FOR each appointment i
+
+            SET DP[i] = 1
+
+            FOR each previous appointment j
+
+                IF end[j] <= start[i]
+
+                    DP[i] = MAX(DP[i], DP[j] + 1)
+
+                END IF
+
+            END FOR
+
+        END FOR
+
+        FIND maximum value in DP array
+
+        DISPLAY maximum appointments
+
+    END FUNCTION
+
+
+    // MAIN FUNCTION
+
+    FUNCTION main()
+
+        CALL linearSearch()
+        CALL binarySearch()
+
+        CALL selectionSort()
+        CALL quickSort()
+
+        CALL checkDuplicate()
+
+        CALL manageQueue()
+        CALL manageStack()
+
+        CALL maximumAppointments()
+
+    END FUNCTION
+
+END CLASS
