@@ -1,0 +1,439 @@
+START
+
+==================================================
+CLASS 1: PRODUCT NODE
+TASK 1 – BINARY SEARCH TREE
+==================================================
+
+CLASS ProductNode
+
+    DECLARE category
+    DECLARE left
+    DECLARE right
+
+    CONSTRUCTOR(category)
+        SET category = input
+        SET left = NULL
+        SET right = NULL
+    END CONSTRUCTOR
+
+END CLASS
+
+
+CLASS ProductCategoryBST
+
+    DECLARE root = NULL
+
+    METHOD insert(root, category)
+
+        IF root == NULL
+            RETURN new ProductNode(category)
+        END IF
+
+        IF category < root.category
+            root.left = insert(root.left, category)
+
+        ELSE IF category > root.category
+            root.right = insert(root.right, category)
+        END IF
+
+        RETURN root
+
+    END METHOD
+
+
+    METHOD search(root, category)
+
+        IF root == NULL
+            RETURN NOT FOUND
+        END IF
+
+        IF root.category == category
+            RETURN FOUND
+
+        ELSE IF category < root.category
+            RETURN search(root.left, category)
+
+        ELSE
+            RETURN search(root.right, category)
+        END IF
+
+    END METHOD
+
+
+    METHOD inorder(root)
+
+        IF root != NULL
+            inorder(root.left)
+            DISPLAY root.category
+            inorder(root.right)
+        END IF
+
+    END METHOD
+
+
+    METHOD preorder(root)
+
+        IF root != NULL
+            DISPLAY root.category
+            preorder(root.left)
+            preorder(root.right)
+        END IF
+
+    END METHOD
+
+
+    METHOD postorder(root)
+
+        IF root != NULL
+            postorder(root.left)
+            postorder(root.right)
+            DISPLAY root.category
+        END IF
+
+    END METHOD
+
+END CLASS
+
+
+MAIN
+
+    CREATE ProductCategoryBST
+
+    SET categories = [
+        Electronics, Clothing, Books, Footwear, Home,
+        Mobiles, Laptops, Accessories, Fiction, NonFiction,
+        Men, Women, Kitchen, Furniture, Sports
+    ]
+
+    FOR each category
+        root = insert(root, category)
+    END FOR
+
+    SEARCH for required category
+
+    DISPLAY inorder traversal
+    DISPLAY preorder traversal
+    DISPLAY postorder traversal
+
+
+==================================================
+CLASS 2: CUSTOM HASH TABLE
+TASK 2 – SKU LOOK-UP USING CHAINING
+==================================================
+
+CLASS CustomHashTable
+
+    CREATE array of linked lists
+    SET tableSize = 10
+
+    METHOD hashFunction(SKU)
+
+        RETURN SKU % tableSize
+
+    END METHOD
+
+
+    METHOD insert(SKU)
+
+        SET index = hashFunction(SKU)
+
+        ADD SKU to linked list at index
+
+    END METHOD
+
+
+    METHOD search(SKU)
+
+        SET index = hashFunction(SKU)
+
+        FOR each element in linked list at index
+
+            IF element == SKU
+                RETURN FOUND
+            END IF
+
+        END FOR
+
+        RETURN NOT FOUND
+
+    END METHOD
+
+
+    METHOD display()
+
+        FOR each index in table
+            DISPLAY index and linked list
+        END FOR
+
+    END METHOD
+
+END CLASS
+
+
+MAIN
+
+    CREATE CustomHashTable
+
+    INSERT 101
+    INSERT 111
+    INSERT 125
+
+    // 101 and 111 generate the same index
+
+    DISPLAY hash table
+
+    SEARCH for required SKU
+
+    CREATE BUILT-IN HashMap
+
+    FOR each of 100000 SKUs
+        HashMap.put(SKU, productDetails)
+    END FOR
+
+    CALCULATE custom hash table lookup time
+    CALCULATE built-in HashMap lookup time
+
+    COMPARE execution times
+
+
+==================================================
+CLASS 3: GRAPH
+TASK 3 – MICROSERVICE DEPENDENCIES
+==================================================
+
+CLASS Graph
+
+    CREATE adjacency list
+
+    METHOD addEdge(source, destination)
+
+        ADD destination to source's adjacency list
+
+    END METHOD
+
+
+    METHOD BFS(start)
+
+        CREATE EMPTY QUEUE
+        CREATE VISITED SET
+
+        ADD start to QUEUE
+        MARK start as VISITED
+
+        WHILE QUEUE is not empty
+
+            REMOVE first element from QUEUE
+            DISPLAY element
+
+            FOR each neighbour of element
+
+                IF neighbour is not visited
+                    MARK neighbour as VISITED
+                    ADD neighbour to QUEUE
+                END IF
+
+            END FOR
+
+        END WHILE
+
+    END METHOD
+
+
+    METHOD DFS(node)
+
+        MARK node as VISITED
+        DISPLAY node
+
+        FOR each neighbour of node
+
+            IF neighbour is not visited
+                DFS(neighbour)
+            END IF
+
+        END FOR
+
+    END METHOD
+
+
+    METHOD topologicalSort()
+
+        CALCULATE incoming edges of every node
+
+        ADD all nodes with zero incoming edges to QUEUE
+
+        WHILE QUEUE is not empty
+
+            REMOVE a node from QUEUE
+            ADD node to deployment order
+
+            FOR each neighbour of node
+
+                DECREASE neighbour incoming edge count
+
+                IF incoming edge count == 0
+                    ADD neighbour to QUEUE
+                END IF
+
+            END FOR
+
+        END WHILE
+
+        IF deployment order contains all nodes
+            DISPLAY valid deployment order
+        ELSE
+            DISPLAY "Circular dependency detected"
+        END IF
+
+    END METHOD
+
+END CLASS
+
+
+MAIN
+
+    CREATE Graph
+
+    ADD DEPENDENCIES:
+
+        Cart → Pricing
+        Pricing → Inventory
+        Inventory → Payment
+        Payment → Notification
+
+    PERFORM BFS traversal
+    PERFORM DFS traversal
+    PERFORM topological sorting
+
+    ADD a circular dependency for testing
+
+        Notification → Cart
+
+    CHECK for circular dependency
+
+    DISPLAY cycle detection result
+
+
+==================================================
+CLASS 4: TRAFFIC ANALYZER
+TASK 4 – SLIDING WINDOW
+==================================================
+
+CLASS TrafficAnalyzer
+
+    METHOD findBusiestWindow(requests)
+
+        SET windowSize = 3
+        SET currentSum = 0
+        SET maxSum = 0
+        SET startIndex = 0
+
+        FOR i = 0 TO 2
+            currentSum = currentSum + requests[i]
+        END FOR
+
+        SET maxSum = currentSum
+
+        FOR i = 3 TO 23
+
+            currentSum = currentSum + requests[i]
+            currentSum = currentSum - requests[i-3]
+
+            IF currentSum > maxSum
+
+                SET maxSum = currentSum
+                SET startIndex = i - 2
+
+            END IF
+
+        END FOR
+
+        DISPLAY busiest 3-hour window
+        DISPLAY maxSum
+
+    END METHOD
+
+END CLASS
+
+
+MAIN
+
+    CREATE TrafficAnalyzer
+
+    SET requests = [
+        100, 120, 150, 200, 250, 300,
+        350, 400, 450, 500, 550, 600,
+        650, 700, 750, 800, 850, 900,
+        950, 1000, 900, 800, 700, 600
+    ]
+
+    CALL findBusiestWindow(requests)
+
+
+==================================================
+CLASS 5: GIFT CARD PAIR FINDER
+TASK 5 – TWO POINTERS
+==================================================
+
+CLASS GiftCardPairFinder
+
+    METHOD findPairs(orderValues, target)
+
+        SET LEFT = 0
+        SET RIGHT = last index
+
+        WHILE LEFT < RIGHT
+
+            SET sum = orderValues[LEFT] + orderValues[RIGHT]
+
+            IF sum == target
+
+                DISPLAY orderValues[LEFT]
+                DISPLAY orderValues[RIGHT]
+
+                INCREMENT LEFT
+                DECREMENT RIGHT
+
+            ELSE IF sum < target
+
+                INCREMENT LEFT
+
+            ELSE
+
+                DECREMENT RIGHT
+
+            END IF
+
+        END WHILE
+
+    END METHOD
+
+END CLASS
+
+
+MAIN
+
+    CREATE GiftCardPairFinder
+
+    SET orderValues = [100, 200, 300, 400, 500, 600]
+
+    SET giftCardValue = 700
+
+    CALL findPairs(orderValues, giftCardValue)
+
+
+==================================================
+FINAL OUTPUT
+==================================================
+
+DISPLAY BST INSERTION AND SEARCH RESULTS
+DISPLAY INORDER, PREORDER AND POSTORDER
+DISPLAY HASH TABLE AND COLLISION
+DISPLAY HASHMAP LOOKUP COMPARISON
+DISPLAY BFS AND DFS TRAVERSALS
+DISPLAY DEPLOYMENT ORDER
+DISPLAY CIRCULAR DEPENDENCY RESULT
+DISPLAY BUSIEST 3-HOUR TRAFFIC WINDOW
+DISPLAY GIFT CARD PAIRS
+
+END
